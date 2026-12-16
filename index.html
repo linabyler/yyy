@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English to B1</title>
+<style>
+:root{--bg:#f5f6fa;--panel:#fff;--ink:#202436;--muted:#697087;--accent:#5367d9;--line:#e5e8f0;--good:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#202744;color:white;padding:28px 20px}header .wrap,main{max-width:1100px;margin:auto}
+h1{margin:0 0 6px;font-size:clamp(27px,5vw,40px)}header p{margin:0;color:#dce1f8}
+main{padding:20px;display:grid;grid-template-columns:230px 1fr;gap:20px}
+nav,.panel,.lesson{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+nav{padding:14px;height:max-content;position:sticky;top:12px}nav a{display:block;padding:8px 10px;color:var(--ink);text-decoration:none;border-radius:9px}nav a:hover{background:#eef0ff;color:var(--accent)}
+.content{min-width:0}.panel{padding:20px;margin-bottom:16px}.lesson{padding:17px;margin:12px 0}.lesson h3{margin:0 0 8px}
+h2{margin:0 0 12px;font-size:25px}h3{font-size:19px}.muted{color:var(--muted)}.tag{display:inline-block;background:#eef0ff;color:#4658bd;padding:3px 9px;border-radius:20px;font-size:13px}
+.example{background:#f4f6fb;padding:10px 13px;border-radius:9px;margin:9px 0}
+input[type=text],textarea{width:100%;padding:11px;border:1px solid #cfd4e2;border-radius:9px;font:inherit;margin:6px 0}
+button{background:var(--accent);color:white;border:0;border-radius:9px;padding:10px 15px;font:inherit;cursor:pointer;margin:5px 4px 5px 0}
+button.secondary{background:#e9ecf8;color:#303b77}button:disabled{opacity:.5}
+.video-link{display:inline-flex;align-items:center;gap:7px;margin:10px 0 4px;padding:9px 12px;border:1px solid #d7dcf4;border-radius:10px;background:#f5f6ff;color:#3548a8;text-decoration:none;font-weight:650}.video-link:hover{background:#e9ecff}.video-note{font-size:13px;color:var(--muted);margin:3px 0 8px}.feedback{font-weight:600;margin-top:6px}.good{color:var(--good)}.bad{color:#b44848}
+.progress{height:9px;background:#e7e9f2;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+ul{padding-left:22px}li{margin:5px 0}a{color:var(--accent)}
+section{scroll-margin-top:15px}.check{display:block;margin:9px 0}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:12px}nav{position:static;display:grid;grid-template-columns:repeat(2,1fr)}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>English to B1</h1><p>Пошаговый маршрут от A2 к уверенному B1 · грамматика, слова, чтение, аудирование и практика</p></div></header>
+<main>
+<nav>
+<a href="#start">Начало</a><a href="#grammar">Грамматика</a><a href="#vocab">Словарь</a><a href="#reading">Чтение</a><a href="#listening">Аудирование</a><a href="#speaking">Разговор</a><a href="#writing">Письмо</a><a href="#pronunciation">Произношение</a><a href="#plan">План</a><a href="#checklist">Проверка B1</a>
+</nav>
+<div class="content">
+<section id="start" class="panel">
+<h2>Как заниматься</h2>
+<p>Занимайся 3 раза в неделю по 45–60 минут. В свободные дни добавляй около 30 минут английского: сериал, подкаст, статья или короткое видео.</p>
+<div class="progress"><span id="bar"></span></div><p class="muted" id="count">Выполнено уроков: 0 из 20</p>
+<p><b>Как работать с уроком:</b> прочитай объяснение, произнеси примеры вслух, выполни мини-задание и придумай 2 собственных предложения.</p>
+</section>
+
+<section id="grammar" class="panel">
+<h2>Грамматика A2 → B1</h2>
+<p class="muted">В каждом уроке есть отдельная ссылка на видео по теме. Я подобрала поиск по проверенным каналам с живыми преподавателями: engVid, Oxford Online English, JenniferESL и другим. Если ролик окажется слишком сложным, включи субтитры и смотри небольшими частями.</p>
+<div id="lessons"></div>
+</section>
+
+<section id="vocab" class="panel">
+<h2>Словарный запас</h2>
+<p>Учи не отдельные переводы, а слова в сочетаниях. Для каждого слова придумай своё предложение.</p>
+<div class="grid" id="words"></div>
+</section>
+
+<section id="reading" class="panel">
+<h2>Чтение · B1</h2>
+<h3>A Different Kind of Weekend</h3>
+<p>When Maya moved to a small town, she expected life to be boring. There were no large shopping centres or busy streets. However, she soon discovered a local library that organised weekly events. She joined a photography club, met people with similar interests and began exploring the countryside. After a few months, Maya realised that the town offered something she had never found in the city: a strong sense of community.</p>
+<div id="readingQuiz"></div>
+</section>
+
+<section id="listening" class="panel">
+<h2>Аудирование</h2>
+<p>Начинай с коротких материалов уровня A2–B1. Первый раз слушай без субтитров и старайся понять общую мысль. Второй раз — с субтитрами или текстом. После прослушивания перескажи содержание в 3–5 предложениях.</p>
+<ul>
+<li><a href="https://www.bbc.co.uk/learningenglish" target="_blank">BBC Learning English</a> — короткие уроки и аудио.</li>
+<li><a href="https://elllo.org/" target="_blank">ELLLO</a> — разговоры людей с разных стран, есть транскрипты.</li>
+<li><a href="https://learnenglish.britishcouncil.org/skills/listening" target="_blank">British Council Listening</a> — упражнения по уровням.</li>
+</ul>
+<p><b>Задание:</b> после каждого аудио запиши тему, три факта и пять новых выражений.</p>
+</section>
+
+<section id="speaking" class="panel">
+<h2>Разговорная практика</h2>
+<p>Выбирай тему и говори 1–2 минуты. Не останавливайся из-за каждой ошибки: сначала закончи мысль, затем попробуй исправить предложения.</p>
+<div class="grid">
+<div class="lesson">Describe a person who inspires you.</div><div class="lesson">Talk about a film you enjoyed.</div>
+<div class="lesson">Describe your ideal weekend.</div><div class="lesson">Should students have homework?</div>
+<div class="lesson">Talk about a place you would like to visit.</div><div class="lesson">What makes a good friend?</div>
+<div class="lesson">Describe a problem you solved.</div><div class="lesson">How has technology changed everyday life?</div>
+</div>
+<p><b>Полезные выражения:</b> In my opinion… / I believe that… / The main reason is… / For example… / On the other hand… / As a result…</p>
+</section>
+
+<section id="writing" class="panel">
+<h2>Письмо</h2>
+<p>Для B1 важно уметь писать связные тексты на знакомые темы: личные письма, сообщения, истории и короткие мнения.</p>
+<h3>Структура opinion paragraph</h3>
+<ol><li>Введи тему и своё мнение.</li><li>Объясни причину.</li><li>Добавь пример.</li><li>Сделай короткий вывод.</li></ol>
+<p><b>Практика:</b> Write 100–140 words about this topic: “Is it better to study alone or with other people?” Используй связки because, although, however, for example, in addition.</p>
+<textarea rows="6" placeholder="Write your paragraph here..."></textarea>
+</section>
+
+<section id="pronunciation" class="panel">
+<h2>Произношение</h2>
+<ul><li>Различай звуки /ɪ/ и /iː/: ship / sheep.</li><li>Практикуй окончания -s и -ed.</li><li>Отмечай ударение в новых словах.</li><li>Слушай фразу и повторяй её с похожим ритмом и интонацией.</li></ul>
+<p>Полезно: <a href="https://youglish.com/" target="_blank">YouGlish</a> — примеры произношения слов в видео; <a href="https://dictionary.cambridge.org/" target="_blank">Cambridge Dictionary</a> — транскрипция и аудио.</p>
+</section>
+
+<section id="plan" class="panel">
+<h2>Недельный план</h2>
+<div class="grid">
+<div class="lesson"><b>Занятие 1 · грамматика</b><p>Одна новая тема, упражнения, 5 собственных предложений.</p></div>
+<div class="lesson"><b>Занятие 2 · слова и чтение</b><p>15–20 слов в контексте, короткая статья, вопросы по содержанию.</p></div>
+<div class="lesson"><b>Занятие 3 · навыки</b><p>Аудирование, пересказ, разговорная тема и небольшой текст.</p></div>
+<div class="lesson"><b>Свободные дни</b><p>30 минут сериала, видео, подкаста или чтения на английском.</p></div>
+</div>
+<p><b>Раз в 4 недели:</b> повтори пройденные темы и сделай смешанный тест. Если ошибки повторяются, вернись к теме.</p>
+</section>
+
+<section id="checklist" class="panel">
+<h2>Готовность к B1</h2>
+<p>Отмечай пункты, когда можешь делать это самостоятельно и достаточно уверенно.</p>
+<div id="checks"></div>
+</section>
+</div></main>
+<footer>English to B1 · Учись регулярно и проверяй реальный прогресс</footer>
+<script>
+const lessons=[
+["Present Simple vs Present Continuous","Present Simple — привычки и факты: I usually walk to school. Present Continuous — действие сейчас или временная ситуация: I am studying now.","She usually ___ (go) to school by bus.","goes"],
+["Past Simple","Завершённое действие в прошлом: I visited my friend yesterday. Вопросы: Did you see it? Отрицание: I didn't see it.","We ___ (watch) a film yesterday.","watched"],
+["Past Continuous + Past Simple","Длительное действие было прервано коротким: I was reading when he called.","I ___ (sleep) when you called.","was sleeping"],
+["Future: will / going to / Present Continuous","Will — решение в момент речи или прогноз; going to — намерение; Present Continuous — договорённость: I'm meeting Anna tomorrow.","Look at those clouds! It ___ (rain).","is going to rain"],
+["Present Perfect","have/has + V3: опыт или результат к настоящему моменту. I have lost my keys.","She ___ never ___ (visit) London.","has never visited"],
+["Present Perfect vs Past Simple","Present Perfect — время не уточняется или важен результат; Past Simple — есть завершённое время: yesterday, in 2020.","I ___ (see) that film last week.","saw"],
+["Present Perfect Continuous","have/has been + глагол-ing: действие началось раньше и продолжается или недавно закончилось. I've been studying for two hours.","He ___ (work) here since May.","has been working"],
+["Past Perfect","had + V3 — действие произошло раньше другого момента в прошлом: The train had left before we arrived.","The film ___ already ___ (start) when we arrived.","had already started"],
+["Modal verbs","Can/could — способность или просьба; must/have to — необходимость; should — совет; might — возможность.","You ___ see a doctor if you feel worse. (совет)","should"],
+["Articles: a / an / the","A/an — один из многих, впервые упоминается; the — конкретный, уже известный предмет. Без артикля — обобщения во множественном числе.","I saw ___ interesting film yesterday.","an"],
+["Countable / uncountable","Many/few — исчисляемые; much/little — неисчисляемые; some/any — количество; a lot of — оба типа.","How ___ water do you drink?","much"],
+["Comparatives / superlatives","Comparative: smaller, more interesting. Superlative: the smallest, the most interesting. Не говори more better.","This is ___ (good) book I've read.","the best"],
+["Prepositions","Предлоги часто учатся вместе с выражением: interested in, good at, afraid of, depend on, listen to.","I'm interested ___ learning languages.","in"],
+["Gerund / infinitive","После предлога обычно -ing: interested in learning. Enjoy, avoid, suggest + -ing. Want, decide, hope + to-infinitive.","She suggested ___ (go) home.","going"],
+["Passive Voice","be + V3. Используется, когда важнее действие или объект: English is spoken here. Future passive: will be built.","The bridge ___ (build) next year.","will be built"],
+["Conditionals","Zero: If you heat ice, it melts. First: If it rains, I'll stay home. Second: If I had time, I would travel. Third: If I had known, I would have called.","If I ___ (have) more time, I would learn French.","had"],
+["Relative clauses","Who — люди; which — вещи; that — люди/вещи в определительных придаточных; where — места.","A teacher is someone ___ helps students.","who"],
+["Reported Speech","При пересказе часто сдвигаем время назад: 'I'm tired' → She said she was tired.","He said, 'I am busy.' → He said he ___ busy.","was"],
+["Linking words","Although + предложение; despite + существительное/-ing; however — отдельная связка. Не говори despite of.","___ it was raining, we went out.","Although"],
+["Phrasal verbs & collocations","Учи сочетания целиком: give up, find out, look after, make a decision, take a break.","Can you ___ after my cat?","look"]
+];
+const root=document.getElementById('lessons');
+const videoQueries=[
+'Present Simple vs Present Continuous difference lesson engVid Rebecca',
+'Past Simple tense lesson English teacher engVid',
+'Past Continuous vs Past Simple lesson Oxford Online English',
+'Will going to Present Continuous future forms lesson engVid',
+'Present Perfect tense lesson English with Jennifer',
+'Present Perfect vs Past Simple lesson engVid Rebecca',
+'Present Perfect Continuous lesson Oxford Online English',
+'Past Perfect tense lesson engVid',
+'Modal verbs can could must have to should might lesson English teacher',
+'English articles a an the lesson engVid',
+'Countable uncountable nouns much many some any lesson English teacher',
+'Comparative superlative adjectives lesson Oxford Online English',
+'English prepositions in on at interested in good at lesson engVid',
+'Gerund infinitive verb patterns lesson Oxford Online English',
+'Passive voice lesson English with Jennifer',
+'Zero first second third conditionals lesson engVid',
+'Relative clauses who which that lesson Oxford Online English',
+'Reported speech lesson English with Jennifer',
+'Linking words although however despite therefore lesson English teacher',
+'Common phrasal verbs collocations lesson engVid'
+];
+const videoNotes=['Урок по разнице двух настоящих времён.','Урок по Past Simple и формам правильных/неправильных глаголов.','Разбор двух прошедших времён и when/while.','Сравнение способов говорить о будущем.','Урок по have/has + третья форма.','Сравнение Present Perfect и Past Simple.','Урок по have/has been + -ing и for/since.','Урок по had + третья форма.','Объяснение значений и употребления модальных глаголов.','Когда использовать a, an и the.','Разница между исчисляемыми и неисчисляемыми существительными.','Как образовывать сравнительную и превосходную степень.','Предлоги и устойчивые сочетания с предлогами.','Когда после глагола использовать -ing, а когда to + verb.','Как строить Passive Voice в разных временах.','Условия: реальные, воображаемые и прошлые ситуации.','Придаточные предложения с who, which, that и where.','Как передавать чужие слова.','Связки для логичной и естественной речи.','Частые фразовые глаголы и сочетания слов.'
+];
+lessons.forEach((l,i)=>{let d=document.createElement('div');d.className='lesson';const searchUrl='https://www.youtube.com/results?search_query='+encodeURIComponent(videoQueries[i]+' full lesson');d.innerHTML=`<span class="tag">Урок ${i+1}</span><h3>${l[0]}</h3><p>${l[1]}</p><a class="video-link" href="${searchUrl}" target="_blank" rel="noopener">▶ Видео по теме на YouTube</a><p class="video-note">${videoNotes[i]} Ищи объяснение от преподавателя, не Shorts.</p><div class="example"><b>Мини-задание:</b><br>${l[2]}</div><input type="text" id="a${i}" placeholder="Твой ответ"><button onclick="check(${i})">Проверить</button><button class="secondary" onclick="mark(${i})">Отметить урок</button><div class="feedback" id="f${i}"></div>`;root.appendChild(d)});
+function check(i){let v=document.getElementById('a'+i).value.trim().toLowerCase().replace(/[.!?]/g,'').replace(/\s+/g,' ');let ok=lessons[i][3].toLowerCase();let f=document.getElementById('f'+i);f.textContent=v===ok?'Верно! Отличная работа.':'Пока не совпало. Подсказка: '+ok;f.className='feedback '+(v===ok?'good':'bad')}
+function mark(i){let s=JSON.parse(localStorage.getItem('doneLessons')||'[]');if(!s.includes(i))s.push(i);localStorage.setItem('doneLessons',JSON.stringify(s));update()}
+function update(){let s=JSON.parse(localStorage.getItem('doneLessons')||'[]');document.getElementById('bar').style.width=(s.length/20*100)+'%';document.getElementById('count').textContent=`Выполнено уроков: ${s.length} из 20`}
+const vocab={"Personality":["reliable — надёжный","patient — терпеливый","honest — честный","confident — уверенный","independent — самостоятельный"],"Feelings":["exhausted — измотанный","relieved — испытывающий облегчение","disappointed — разочарованный","reluctant — неохотный","upset — расстроенный"],"Communication":["to avoid — избегать","to suggest — предлагать","to explain — объяснять","to complain — жаловаться","to admit — признавать"],"Education & work":["to improve — улучшать","to achieve — достигать","to succeed — преуспевать","to apply — подавать заявление","experience — опыт"],"Technology & media":["device — устройство","available — доступный","to upload — загружать","privacy — конфиденциальность","reliable source — надёжный источник"],"Travel":["destination — место назначения","journey — путешествие","accommodation — жильё","to explore — исследовать","to afford — быть в состоянии позволить"],"Useful verbs":["to underestimate — недооценивать","to realise — осознавать","to manage — справляться","to expect — ожидать","to depend on — зависеть от"],"Linking words":["although — хотя","however — однако","therefore — поэтому","eventually — в конце концов","in addition — кроме того"]};
+let w=document.getElementById('words');Object.entries(vocab).forEach(([k,v])=>{let d=document.createElement('div');d.className='lesson';d.innerHTML='<b>'+k+'</b><ul>'+v.map(x=>'<li>'+x+'</li>').join('')+'</ul>';w.appendChild(d)});
+const qs=[["What is the main idea?","Maya found unexpected advantages in small-town life.","The town had the best shopping centres."],["Where did Maya meet people with similar interests?","At a photography club.","At the shopping centre."],["What did Maya value about the town?","A strong sense of community.","The busy streets."]];
+let qroot=document.getElementById('readingQuiz');qs.forEach((q,i)=>{let d=document.createElement('div');d.className='lesson';d.innerHTML=`<b>${i+1}. ${q[0]}</b><label class="check"><input type="radio" name="q${i}" value="0"> ${q[1]}</label><label class="check"><input type="radio" name="q${i}" value="1"> ${q[2]}</label>`;qroot.appendChild(d)});let b=document.createElement('button');b.textContent='Проверить ответы';b.onclick=()=>{let n=0;qs.forEach((q,i)=>{let a=document.querySelector(`input[name=q${i}]:checked`);if(a&&a.value==='0')n++});document.getElementById('rqresult').textContent=`Правильных ответов: ${n} из 3`;};qroot.appendChild(b);let res=document.createElement('p');res.id='rqresult';res.className='feedback';qroot.appendChild(res);
+const items=["Я могу рассказать о себе, семье, учёбе, интересах и планах.","Я понимаю основную мысль ясной речи на знакомые темы.","Я могу понять главную мысль и важные детали обычной статьи.","Я могу описать опыт, события и планы.","Я могу объяснить своё мнение и привести причины.","Я могу написать связный текст на знакомую тему.","Я использую основные времена и модальные глаголы достаточно уверенно.","Я могу поддержать разговор без постоянного перехода на родной язык."];
+let c=document.getElementById('checks');items.forEach((x,i)=>{let l=document.createElement('label');l.className='check';l.innerHTML=`<input type="checkbox" data-i="${i}"> ${x}`;c.appendChild(l)});c.addEventListener('change',()=>localStorage.setItem('b1checks',JSON.stringify([...c.querySelectorAll('input')].map(x=>x.checked))));let saved=JSON.parse(localStorage.getItem('b1checks')||'[]');c.querySelectorAll('input').forEach((x,i)=>x.checked=!!saved[i]);update();
+</script>
+</body></html>
